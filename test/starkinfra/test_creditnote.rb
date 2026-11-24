@@ -75,6 +75,53 @@ describe(StarkInfra::CreditNote, '#credit-note#') do
     expect(note_canceled.status).must_equal('canceled')
   end
 
+  it 'create with template replacements' do
+    credit_note = ExampleGenerator.creditnote_example(
+      tags: ['sdk-test'],
+      template_replacements: ExampleGenerator.template_replacements_example
+    )
+
+    note = StarkInfra::CreditNote.create([credit_note])[0]
+    begin
+      expect(note.id).wont_be_nil
+      expect(note.template_replacements).must_be_instance_of(StarkInfra::CreditNote::TemplateReplacements)
+    ensure
+      # the cancel only succeeds when the contract document was generated, which proves the placeholders matched
+      StarkInfra::CreditNote.cancel(note.id) unless note.id.nil?
+    end
+  end
+
+  it 'create with template replacements as object and as raw hash echoes the same keys' do
+    from_object = ExampleGenerator.creditnote_example(
+      tags: ['sdk-test'],
+      template_replacements: ExampleGenerator.template_replacements_example
+    )
+    from_hash = ExampleGenerator.creditnote_example(
+      tags: ['sdk-test'],
+      template_replacements: {
+        'nomeAvalista' => 'Avalista Teste',
+        'taxIdAvalista' => '012.345.678-90',
+        'enderecoAvalista' => 'Avenida das Nacoes, 100',
+        'valueNotSent' => nil
+      }
+    )
+
+    notes = StarkInfra::CreditNote.create([from_object, from_hash])
+    begin
+      keys = notes.map { |note| note.template_replacements.to_h.keys.sort }
+      expect(keys[0]).must_equal(keys[1])
+      expect(keys[0]).wont_include('valueNotSent')
+    ensure
+      notes.each do |note|
+        begin
+          StarkInfra::CreditNote.cancel(note.id)
+        rescue StandardError => e
+          warn("could not cancel #{note.id}: #{e.class}")
+        end
+      end
+    end
+  end
+
   it 'pdf' do
     notes = StarkInfra::CreditNote.query(limit: 1, status: 'created').to_a
     flunk('no created CreditNote available in this workspace') if notes.empty?
