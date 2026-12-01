@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+
+## [0.8.0] - 2026-12-01
 ### Added
 - CreditNote::TemplateReplacements sub-resource and template_replacements parameter to CreditNote, with free keys that fill the contract template placeholders (a raw hash is still accepted and sends the same payload)
 - IssuingCard.update_multi method, to update several cards in one request (PATCH /v2/issuing-card)
