@@ -276,7 +276,7 @@ module StarkInfra
     #
     # ## Parameters (required):
     # - uuid [string]: unique uuid of the DynamicBrcode, passed as a path variable in the DynamicBrcode Read request. ex: "4e2eab725ddd495f9c98ffd97440702d"
-    # - signature [string]: base-64 digital signature received at response header 'Digital-Signature'
+    # - signature [string]: base-64 digital signature received at response header 'digital-signature'
     #
     # ## Parameters (optional):
     # - user [Organization/Project object, default nil]: Organization or Project object. Not necessary if StarkInfra.user was set before function call

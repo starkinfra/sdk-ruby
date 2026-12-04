@@ -165,7 +165,7 @@ module StarkInfra
     #
     # ## Parameters (required):
     # - content [string]: response content from reversal received at user endpoint (not parsed)
-    # - signature [string]: base-64 digital signature received at response header 'Digital-Signature'
+    # - signature [string]: base-64 digital signature received at response header 'digital-signature'
     #
     # ## Parameters (optional):
     # - user [Organization/Project object, default nil]: Organization or Project object. Not necessary if StarkInfra.user was set before function call
