@@ -1004,7 +1004,7 @@ authorization = listen_authorizations()  # this is your handler to listen for pu
 
 authorization = StarkInfra::IssuingPurchase.parse(
   content: authorization.body.read, 
-  signature: authorization.headers['Digital-Signature']
+  signature: authorization.headers.transform_keys(&:downcase)['digital-signature']
 )
 
 send_response(  # you should also implement this method
@@ -1370,7 +1370,7 @@ request = listen() # this is the method you made to get the events posted to you
 
 authorization = StarkInfra::IssuingTokenActivation.parse(
   content: request.body.read,
-  signature: request.headers['Digital-Signature']
+  signature: request.headers.transform_keys(&:downcase)['digital-signature']
 )
 
 puts authorization
@@ -1454,7 +1454,7 @@ request = listen() # this is the method you made to get the events posted to you
 
 token = StarkInfra::IssuingToken.parse(
   content: request.body.read,
-  signature: request.headers['Digital-Signature']
+  signature: request.headers.transform_keys(&:downcase)['digital-signature']
 )
 
 puts token
@@ -1696,7 +1696,7 @@ request = listen_requests()  # this is your handler to listen for authorization 
 
 pix_request = StarkInfra::PixRequest.parse(
   content: request.body.read, 
-  signature: request.headers['Digital-Signature']
+  signature: request.headers.transform_keys(&:downcase)['digital-signature']
 )
 
 puts pix_request
@@ -1899,7 +1899,7 @@ reversal = listen_reversals()  # this is your handler to listen for authorizatio
 
 pix_reversal = StarkInfra::PixReversal.parse(
   content: reversal.body.read, 
-  signature: reversal.headers['Digital-Signature']
+  signature: reversal.headers.transform_keys(&:downcase)['digital-signature']
 )
 
 puts pix_reversal
@@ -3196,7 +3196,7 @@ require('starkinfra')
 request = listen()  # this is the method you made to get the read requests posted to your registered endpoint
 
 uuid = StarkInfra::Dynamicbrcode.verify(
-    signature=request.headers["Digital-Signature"],
+    signature=request.headers.transform_keys(&:downcase)['digital-signature'],
     uuid=get_uuid(request.url) # you should implement this method to extract the UUID from the request's URL
 )
 
@@ -3218,7 +3218,7 @@ require('starkinfra')
 request = listen()  # this is the method you made to get the read requests posted to your registered endpoint
 
 uuid = StarkInfra::DynamicBrcode.verify(
-  signature: request.headers["Digital-Signature"], 
+  signature: request.headers.transform_keys(&:downcase)['digital-signature'], 
   content: get_uuid(request.url) # you should implement this method to extract the UUID from the request's URL
 )
 
@@ -3260,7 +3260,7 @@ require('starkinfra')
 request = listen()  # this is the method you made to get the read requests posted to your registered endpoint
 
 uuid = StarkInfra::DynamicBrcode.verify(
-  signature: request.headers["Digital-Signature"], 
+  signature: request.headers.transform_keys(&:downcase)['digital-signature'], 
   content: get_uuid(request.url) # you should implement this method to extract the UUID from the request's URL
 )
 
@@ -4565,7 +4565,7 @@ response = listen()  # this is the method you made to get the events posted to y
 
 event = StarkInfra::Event.parse(
   content: response.data.decode('utf-8'),
-  signature: response.headers['Digital-Signature'],
+  signature: response.headers.transform_keys(&:downcase)['digital-signature'],
 )
 
 if event.subscription.include? 'pix-request'
