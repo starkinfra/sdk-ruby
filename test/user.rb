@@ -6,6 +6,16 @@ module BankCode
   end
 end
 
+module ExampleApiClient
+  def self.api_client
+    StarkInfra::ApiClient.new(
+      environment: 'sandbox',
+      id: ENV['SANDBOX_API_CLIENT_ID'],
+      private_key: ENV['SANDBOX_API_CLIENT_PRIVATE_KEY']
+    )
+  end
+end
+
 StarkInfra.user = StarkInfra::Project.new(
   environment: 'sandbox',
   id: ENV['SANDBOX_ID'], # '9999999999999999',
